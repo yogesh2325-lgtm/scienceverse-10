@@ -1,3 +1,39 @@
+
+async function svStartCameraAR(title) {
+  const old = document.getElementById("sv-cam-ar-overlay");
+  if (old) old.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "sv-cam-ar-overlay";
+  overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;";
+  const video = document.createElement("video");
+  video.autoplay = true;
+  video.playsInline = true;
+  video.muted = true;
+  video.style.cssText = "width:100%;height:100%;object-fit:cover;";
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;";
+  const badge = document.createElement("span");
+  badge.textContent = "CAMERA AR: " + (title || "3D Model");
+  badge.style.cssText = "background:rgba(0,0,0,0.7);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;";
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "Exit AR";
+  closeBtn.style.cssText = "background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-size:13px;";
+  let stream = null;
+  closeBtn.onclick = () => {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    overlay.remove();
+  };
+  bar.append(badge, closeBtn);
+  overlay.append(video, bar);
+  document.body.appendChild(overlay);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    video.srcObject = stream;
+  } catch (e) {
+    badge.textContent = "Camera permission needed — 3D view ready";
+  }
+}
+
 // SCIENCEVERSE 10 — 3D Human Biology Lab (Three.js WebGL)
 // ==================== 3D BIOLOGY LAB (THREE.JS WEBGL) ====================
   const BIO_DATA = {

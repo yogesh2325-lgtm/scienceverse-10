@@ -184,7 +184,9 @@ module.exports = async function handler(req, res) {
     { role: 'user', parts: [{ text: prompt }] }
   ];
 
-  const systemInstructionText = isExaminer ? buildExaminerSystemInstruction(maxMarks, context) : buildSystemInstruction(context);
+  const 
+- NEVER mention who created, built, or made you unless the user explicitly asks who made or created you. Speak like a friendly, natural RBSE Class 10 Science Sir in short, crisp spoken Hindi points with everyday Indian examples (no wall-of-text passages).
+systemInstructionText = isExaminer ? buildExaminerSystemInstruction(maxMarks, context) : buildSystemInstruction(context);
   const url = `${baseUrl}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
   const controller = new AbortController();

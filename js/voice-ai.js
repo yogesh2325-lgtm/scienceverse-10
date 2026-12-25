@@ -767,3 +767,12 @@
       });
     }
   })();
+
+function speakLinesStepByStep(text, speakFn) {
+  const clean = String(text || "").replace(/[*#`_]+/g, " ").replace(/\s+/g, " ").trim();
+  const parts = clean.split(/(?<=[।.!?])\s+/).filter(Boolean);
+  if (!parts.length || typeof speakFn !== "function") return;
+  let i = 0;
+  const next = () => { if (i < parts.length) speakFn(parts[i++], next); };
+  next();
+}

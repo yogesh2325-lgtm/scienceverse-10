@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#080e24" />
+  <meta name="description" content="SCIENCEVERSE 10 — Learn by Seeing. Understand by Exploring. Interactive 3D Biology, Virtual Chemistry, Physics Lab and Hindi AI Teacher for RBSE Class 10 Board 2027. Made by Yogesh." />
+  <title>SCIENCEVERSE 10 — Learn by Seeing. Understand by Exploring. | MADE BY YOGESH</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          colors: {
+            navy: { 950: '#040714', 900: '#080e24', 800: '#0f1736', 700: '#17224d' },
+            electric: '#38bdf8',
+            cyanGlow: '#22d3ee',
+            royal: '#8b5cf6',
+            gold: '#fbbf24'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-white">
+  <!-- App Shell -->
+  <div class="flex min-h-screen w-full max-w-[100vw] overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 glass border-r border-sky-500/15 z-30">
+      <div class="p-5 border-b border-sky-500/15">
+        <button data-nav="home" class="flex items-center gap-3 text-left w-full group">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="rgba(56,189,248,0.18)" stroke-width="1.5" />
+            <ellipse class="orbit-1" cx="32" cy="32" rx="24" ry="10" stroke="#38bdf8" stroke-width="2" transform="rotate(-25 32 32)" />
+            <ellipse class="orbit-2" cx="32" cy="32" rx="24" ry="10" stroke="#8b5cf6" stroke-width="2" transform="rotate(35 32 32)" />
+            <circle class="core-pulse" cx="32" cy="32" r="6" fill="url(#coreGrad)" />
+            <defs>
+              <radialGradient id="coreGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 30) scale(8)">
+                <stop stop-color="#fde68a" />
+                <stop offset="0.55" stop-color="#38bdf8" />
+                <stop offset="1" stop-color="#8b5cf6" />
+              </radialGradient>
+            </defs>
+          </svg>
+          <div>
+            <div class="font-display font-bold text-lg tracking-wide gradient-text leading-tight">SCIENCEVERSE 10</div>
+            <div class="text-[10px] tracking-[0.18em] text-amber-300/90 font-semibold mt-0.5">MADE BY YOGESH</div>
+          </div>
+        </button>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto custom-scroll" aria-label="मुख्य नेविगेशन">
+        <button data-nav="home" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="home" class="w-4 h-4 text-sky-400"></i>
+          <span>होम डैशबोर्ड <span class="en-term text-[11px] text-slate-400 block">Home Dashboard</span></span>
+        </button>
+        <button data-nav="biology" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400"></i>
+          <span>3D जीव विज्ञान लैब <span class="en-term text-[11px] text-slate-400 block">3D Biology Lab</span></span>
+        </button>
+        <button data-nav="chemistry" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-400"></i>
+          <span>वर्चुअल रसायन लैब <span class="en-term text-[11px] text-slate-400 block">Chemistry Virtual Lab</span></span>
+        </button>
+        <button data-nav="physics" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+          <span>भौतिकी लैब <span class="en-term text-[11px] text-slate-400 block">Physics Interactive Lab</span></span>
+        </button>
+        <button data-nav="ai" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="bot" class="w-4 h-4 text-violet-400"></i>
+          <span>AI विज्ञान शिक्षक <span class="en-term text-[11px] text-slate-400 block">AI Teacher (Voice + Text)</span></span>
+        </button>
+        <button data-nav="chapters" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>
+          <span>RBSE कक्षा 10 अध्याय <span class="en-term text-[11px] text-slate-400 block">13 Verified Chapters</span></span>
+        </button>
+        <button data-nav="progress" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-300"></i>
+          <span>सीखने की प्रगति <span class="en-term text-[11px] text-slate-400 block">Learning Progress</span></span>
+        </button>
+        <button data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition">
+          <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+          <span>सेटिंग्स और भाषा <span class="en-term text-[11px] text-slate-400 block">Settings & Language</span></span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-sky-500/15">
+        <div class="rounded-xl bg-navy-900/90 border border-amber-400/25 p-3">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-slate-300 font-medium">RBSE 2027 तैयारी</span>
+            <span id="sidebar-progress-pct" class="text-amber-300 font-bold">0%</span>
+          </div>
+          <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-violet-400 to-amber-400 rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1.5" id="sidebar-progress-sub">0/13 अध्याय पूर्ण</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 min-w-0 lg:pl-64 flex flex-col min-h-screen pb-24 lg:pb-6">
+      <!-- Top Mobile / Tablet Header -->
+      <header class="sticky top-0 z-20 glass border-b border-sky-500/15 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 lg:hidden">
+          <button data-nav="home" class="flex items-center gap-2">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+              <ellipse class="orbit-1" cx="32" cy="32" rx="23" ry="9" stroke="#38bdf8" stroke-width="2.5" transform="rotate(-25 32 32)" />
+              <ellipse class="orbit-2" cx="32" cy="32" rx="23" ry="9" stroke="#8b5cf6" stroke-width="2.5" transform="rotate(35 32 32)" />
+              <circle cx="32" cy="32" r="5.5" fill="#fbbf24" />
+            </svg>
+            <div class="text-left">
+              <div class="font-display font-bold text-base gradient-text leading-none">SCIENCEVERSE 10</div>
+              <div class="text-[9px] tracking-[0.16em] text-amber-300 font-semibold">MADE BY YOGESH</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <span id="top-view-title" class="font-display font-semibold text-base text-white">होम डैशबोर्ड</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300">RBSE 2026–27 NCERT</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="pwa-install-btn" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-[11px] font-semibold transition" title="ऑफ़लाइन ऐप इंस्टॉल करें">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">ऐप इंस्टॉल करें</span>
+          </button>
+          <button data-nav="ai" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-200 text-xs font-medium transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>AI शिक्षक</span>
+          </button>
+          <button id="logout-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-medium transition" title="लॉगआउट करें">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">लॉगआउट</span>
+          </button>
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-200" aria-label="मेनू खोलें">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Slide Drawer -->
+      <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-72 glass border-l border-sky-500/20 p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <div class="font-display font-bold gradient-text">SCIENCEVERSE 10</div>
+              <div class="text-[10px] tracking-widest text-amber-300">MADE BY YOGESH</div>
+            </div>
+            <button id="mobile-drawer-close" class="p-1.5 rounded-lg bg-white/5 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="space-y-1.5 flex-1 overflow-y-auto">
+            <button data-nav="home" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="home" class="w-4 h-4 text-sky-400"></i>होम डैशबोर्ड</button>
+            <button data-nav="biology" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400"></i>3D जीव विज्ञान लैब</button>
+            <button data-nav="chemistry" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="flask-conical" class="w-4 h-4 text-emerald-400"></i>वर्चुअल रसायन लैब</button>
+            <button data-nav="physics" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>भौतिकी लैब</button>
+            <button data-nav="ai" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="bot" class="w-4 h-4 text-violet-400"></i>AI विज्ञान शिक्षक</button>
+            <button data-nav="chapters" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>RBSE कक्षा 10 अध्याय</button>
+            <button data-nav="progress" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-300"></i>सीखने की प्रगति</button>
+            <button data-nav="settings" class="drawer-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/10"><i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>सेटिंग्स और भाषा</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Views Container -->
+      <main class="flex-1 min-w-0 p-3 sm:p-4 md:p-6 max-w-7xl w-full mx-auto space-y-5">
+
+        <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+        <section id="view-home" class="app-view space-y-6 min-w-0">
+          <!-- Hero -->
+          <div class="relative overflow-hidden rounded-3xl glass border border-sky-400/25 p-6 md:p-8">
+            <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-violet-600/15 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-badge text-xs font-semibold tracking-wider">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                  <span>MADE BY YOGESH • RBSE CLASS 10 BOARD 2027</span>
+                </div>
+                <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight">
+                  <span class="gradient-text">SCIENCEVERSE 10</span>
+                </h1>
+                <p class="text-base md:text-lg text-sky-100 font-medium">
+                  देखकर सीखो। खोजकर समझो।
+                  <span class="en-term text-sm text-sky-300/80 block sm:inline sm:ml-2">Learn by Seeing. Understand by Exploring.</span>
+                </p>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  राजस्थान बोर्ड (RBSE) कक्षा 10 विज्ञान (2026–27 नवीनतम NCERT पाठ्यक्रम — सभी 13 अध्याय) के लिए भारत का आधुनिक इंटरैक्टिव 3D और वर्चुअल लैब प्लेटफॉर्म। रटने की नहीं, प्रत्यक्ष देखने और समझने की तैयारी।
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button data-nav="biology" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 flex items-center gap-2 transition">
+                    <i data-lucide="box" class="w-4 h-4"></i>
+                    <span>3D जीव विज्ञान लैब खोलें</span>
+                  </button>
+                  <button data-nav="chapters" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm flex items-center gap-2 transition">
+                    <i data-lucide="book-open" class="w-4 h-4 text-cyan-300"></i>
+                    <span>सभी 13 RBSE अध्याय</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Animated Crest + Quick Progress -->
+              <div class="glass rounded-2xl p-5 border border-sky-400/20 lg:w-72 shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-slate-300">आपकी प्रगति <span class="en-term text-slate-400">(Progress)</span></span>
+                  <span id="home-pct-badge" class="text-xs font-bold text-amber-300">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-800/90 overflow-hidden mb-3">
+                  <div id="home-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 transition-all duration-500" style="width:0%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl bg-navy-900/80 p-2 border border-white/5">
+                    <div id="home-stat-ch" class="text-lg font-bold text-sky-300">0/13</div>
+                    <div class="text-[10px] text-slate-400">अध्याय</div>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/80 p-2 border border-white/5">
+                    <div id="home-stat-labs" class="text-lg font-bold text-emerald-300">0</div>
+                    <div class="text-[10px] text-slate-400">लैब प्रयोग</div>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/80 p-2 border border-white/5">
+                    <div id="home-stat-quiz" class="text-lg font-bold text-amber-300">0%</div>
+                    <div class="text-[10px] text-slate-400">क्विज़ स्कोर</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Smart Search Bar (Home) -->
+          <div class="relative z-20">
+            <div class="glass rounded-2xl p-2 sm:p-2.5 border border-sky-400/25 flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-sky-400 ml-1.5 shrink-0"></i>
+              <input id="home-smart-search" type="search" autocomplete="off" placeholder="अध्याय, समीकरण, परिभाषा या 3D मॉडल खोजें (जैसे: मिसेल, हृदय, ओम का नियम)..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 outline-none py-1" />
+              <button class="open-mock-test-btn shrink-0 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-semibold whitespace-nowrap transition">
+                मॉक टेस्ट
+              </button>
+            </div>
+            <div id="home-search-results" class="hidden absolute left-0 right-0 mt-1.5 glass rounded-2xl border border-sky-400/35 shadow-2xl max-h-72 overflow-y-auto custom-scroll p-2 space-y-1 z-30"></div>
+          </div>
+
+          <!-- Duolingo-Style Gamification Strip (Streak, XP, Hindi Level & Badges) -->
+          <div id="home-gamification-strip" class="glass rounded-2xl p-3.5 sm:p-4 border border-amber-400/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-400/35 flex items-center gap-1.5">
+                <span class="text-base leading-none">🔥</span>
+                <div>
+                  <div id="home-streak-val" class="text-xs font-bold text-orange-200 leading-tight">1 दिन की स्ट्रीक</div>
+                  <div class="text-[10px] text-orange-300/80">दैनिक अध्ययन</div>
+                </div>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center gap-1.5">
+                <span class="text-base leading-none">⚡</span>
+                <div>
+                  <div id="home-xp-val" class="text-xs font-bold text-amber-200 leading-tight">0 XP</div>
+                  <div id="home-level-val" class="text-[10px] text-amber-300/90">लेवल 1: विज्ञान खोजी</div>
+                </div>
+              </div>
+            </div>
+            <div id="home-badges-row" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <!-- Continue Learning Banner -->
+          <div class="glass rounded-2xl p-4 md:p-5 border border-cyan-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0">
+                <i data-lucide="play-circle" class="w-6 h-6 text-cyan-300"></i>
+              </div>
+              <div>
+                <div class="text-xs text-cyan-300 font-semibold uppercase tracking-wider">सीखना जारी रखें <span class="en-term">• Continue Learning</span></div>
+                <div id="continue-learning-title" class="text-base font-bold text-white mt-0.5">मानव पाचन तंत्र — 3D जीव विज्ञान लैब</div>
+                <div id="continue-learning-sub" class="text-xs text-slate-400">अध्याय 5: जैव प्रक्रम • 3D अंगों को घुमाकर और क्लिक करके समझें</div>
+              </div>
+            </div>
+            <button id="continue-learning-btn" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-sm font-semibold whitespace-nowrap transition">
+              जारी रखें →
+            </button>
+          </div>
+
+          <!-- 3 Core Subject Portals -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between border-rose-500/20">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center">
+                    <i data-lucide="heart-pulse" class="w-6 h-6 text-rose-400"></i>
+                  </span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/25">Three.js WebGL 3D</span>
+                </div>
+                <h2 class="text-lg font-bold text-white">जीव विज्ञान 3D लैब <span class="en-term text-xs text-slate-400 font-normal block">Biology 3D Anatomy Lab</span></h2>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">पाचन, श्वसन, दोहरा परिसंचरण, उत्सर्जन (वृक्काणु), तंत्रिका व जनन तंत्र के इंटरैक्टिव 3D मॉडल, एक्सप्लोडेड व्यू और हिंदी व्याख्या।</p>
+              </div>
+              <button data-nav="biology" class="mt-4 w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-semibold transition">3D लैब में प्रवेश करें →</button>
+            </div>
+
+            <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between border-emerald-500/20">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
+                    <i data-lucide="flask-conical" class="w-6 h-6 text-emerald-400"></i>
+                  </span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">4 अध्याय + 3D अणु</span>
+                </div>
+                <h2 class="text-lg font-bold text-white">वर्चुअल रसायन लैब <span class="en-term text-xs text-slate-400 font-normal block">Virtual Chemistry Lab</span></h2>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">रासायनिक अभिक्रियाएँ, pH स्केल, सूचक, सक्रियता श्रेणी, सहसंयोजी बंध, साबुन मिसेल, आवर्त सारणी और सुरक्षित वर्चुअल प्रयोग।</p>
+              </div>
+              <button data-nav="chemistry" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold transition">प्रयोगशाला खोलें →</button>
+            </div>
+
+            <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between border-amber-500/20">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center">
+                    <i data-lucide="zap" class="w-6 h-6 text-amber-400"></i>
+                  </span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">लाइव सिमुलेशन</span>
+                </div>
+                <h2 class="text-lg font-bold text-white">भौतिकी इंटरैक्टिव लैब <span class="en-term text-xs text-slate-400 font-normal block">Physics Interactive Lab</span></h2>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">दर्पण व लेंस किरण आरेख, मानव नेत्र व दृष्टि दोष सुधार, ओम का नियम, श्रेणी/पार्श्व परिपथ और चुंबकीय क्षेत्र रेखाएँ।</p>
+              </div>
+              <button data-nav="physics" class="mt-4 w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-semibold transition">सिमुलेशन चलाएँ →</button>
+            </div>
+          </div>
+
+          <!-- AI Teacher & Virtual Lab Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="glass glass-hover rounded-2xl p-5 border-violet-400/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 text-xs text-violet-300 font-semibold">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i> हिंदी वॉइस + टेक्स्ट AI ट्यूटर
+                </div>
+                <h3 class="text-lg font-bold text-white">AI विज्ञान शिक्षक से बात करें</h3>
+                <p class="text-xs text-slate-300">कोई भी प्रश्न पूछें — जैसे "छोटी आँत का काम क्या है?" या "ओम का नियम समझाओ" — और सीधे 3D अंग या आसान उदाहरण देखें।</p>
+              </div>
+              <button data-nav="ai" class="px-4 py-2.5 rounded-xl bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/40 text-violet-100 text-xs font-semibold shrink-0 transition">AI से पूछें →</button>
+            </div>
+
+            <div class="glass glass-hover rounded-2xl p-5 border-sky-400/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 text-xs text-sky-300 font-semibold">
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> RBSE 2026–27 सत्यापित सिलेबस
+                </div>
+                <h3 class="text-lg font-bold text-white">13 अध्याय • रट्टा-मुक्त अवधारणा क्विज़</h3>
+                <p class="text-xs text-slate-300">80 अंक सैद्धांतिक + 20 सत्रांक पैटर्न के अनुसार संपूर्ण नोट्स, फ्लोचार्ट, समीकरण, बोर्ड प्रश्नोत्तर और अवधारणा परीक्षण।</p>
+              </div>
+              <button data-nav="chapters" class="px-4 py-2.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/40 text-sky-100 text-xs font-semibold shrink-0 transition">अध्याय पढ़ें →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: 3D BIOLOGY LAB ==================== -->
+        <section id="view-biology" class="app-view hidden space-y-3.5 min-w-0">
+          <!-- Compact Header + Single Horizontal Scrollable Pill Bar -->
+          <div class="space-y-2.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2 truncate">
+                  <i data-lucide="heart-pulse" class="w-5 h-5 sm:w-6 sm:h-6 text-rose-400 shrink-0"></i>
+                  <span class="truncate">3D जीव विज्ञान लैब</span>
+                  <span class="en-term hidden sm:inline text-xs font-normal text-sky-300">(Three.js WebGL Studio)</span>
+                </h2>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">360° घुमाएँ, पिंच से ज़ूम करें और किसी भी अंग पर टैप करें।</p>
+              </div>
+              <button id="open-attribution-btn" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-[11px] text-amber-300 font-medium transition">
+                CC BY 4.0
+              </button>
+            </div>
+
+            <!-- Horizontal Scrollable Module Pill Bar (11 Modules, Zero Wrapping Clutter) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 flex-nowrap" id="bio-module-tabs" role="tablist" aria-label="जीव विज्ञान 3D मॉड्यूल">
+              <button data-bio="digestive" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/25 border border-sky-400/60 text-white shadow-sm shadow-sky-500/20 transition">पाचन तंत्र</button>
+              <button data-bio="respiratory" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">श्वसन तंत्र</button>
+              <button data-bio="circulatory" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">परिसंचरण</button>
+              <button data-bio="excretory" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">उत्सर्जन / वृक्काणु</button>
+              <button data-bio="nervous" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">तंत्रिका तंत्र</button>
+              <button data-bio="eye3d" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">मानव नेत्र 3D</button>
+              <button data-bio="reproductive" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">जनन तंत्र</button>
+              <button data-bio="flower" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">पुष्प (L.S./T.S.)</button>
+              <button data-bio="plant" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">कोशिका व पत्ती</button>
+              <button data-bio="asexual" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">अलैंगिक जनन</button>
+              <button data-bio="heredity" class="bio-tab shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition">आनुवंशिकता</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 min-w-0">
+            <!-- Maximized 3D WebGL Viewport with Floating Glassmorphic Bottom Dock -->
+            <div class="xl:col-span-8 glass rounded-2xl overflow-hidden border border-sky-400/25 flex flex-col min-w-0">
+              <!-- Mobile-Safe Wrapping 3D Studio Toolbar (Zero Clipping on 360px Mobile) -->
+              <div class="px-3 py-2 border-b border-white/10 bg-navy-950/85 flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button id="bio-load-glb-btn" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-500/25 to-violet-500/25 hover:from-sky-500/40 hover:to-violet-500/40 border border-sky-400/45 text-sky-100 font-semibold flex items-center gap-1.5 whitespace-nowrap transition">
+                    <i data-lucide="box" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>3D GLB मॉडल</span>
+                  </button>
+                  <button id="bio-ar-btn" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border border-emerald-400/45 text-emerald-100 font-semibold flex items-center gap-1 whitespace-nowrap transition" title="अपने टेबल पर 3D मॉडल देखें (Android Scene Viewer AR)">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-300"></i>
+                    <span>AR में देखें</span>
+                  </button>
+                  <button id="bio-procedural-btn" class="hidden px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/55 text-emerald-100 text-xs font-semibold whitespace-nowrap transition">✨ लाइव एनीमेशन ✓</button>
+                  <label class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 cursor-pointer flex items-center gap-1 whitespace-nowrap transition" title="डिवाइस से स्थानीय .GLB फ़ाइल खोलें">
+                    <i data-lucide="folder-open" class="w-3.5 h-3.5 text-cyan-300"></i>
+                    <span>.GLB खोलें</span>
+                    <input id="bio-upload-glb-input" type="file" accept=".glb,.gltf" class="hidden" />
+                  </label>
+                  <button id="bio-submode-btn" class="hidden px-2.5 py-1 rounded-lg bg-violet-500/25 border border-violet-400/45 text-violet-100 text-xs font-medium whitespace-nowrap"></button>
+                </div>
+                <span id="bio-glb-status" class="text-[11px] text-slate-400 truncate max-w-full sm:max-w-[260px]">इंटरैक्टिव 3D स्टूडियो तैयार</span>
+              </div>
+
+              <!-- Always-Visible 1-Tap Sub-Model Bar (Male/Female Repro, Heart Section, Nephron, Neuron, etc.) -->
+              <div id="bio-subparts-bar" class="hidden px-3 py-2 border-b border-white/10 bg-navy-900/90 flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+              <!-- Maximized 3D Canvas Container -->
+              <div id="bio-canvas-wrap" class="relative w-full h-[430px] sm:h-[520px] bg-[#040817] select-none touch-none overflow-hidden">
+                <svg id="bio-leader-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                <div id="bio-labels-layer" class="absolute inset-0 pointer-events-none z-15"></div>
+
+                <!-- Subtle Desktop Gesture Hint (Zero text clutter over 3D model) -->
+                <div id="bio-anim-banner" class="absolute top-2.5 right-2.5 z-20 pointer-events-none hidden sm:flex items-center gap-2">
+                  <div class="glass px-2.5 py-1 rounded-lg text-[10px] text-slate-300 shrink-0">ड्रैग: 360° • पिंच/स्क्रॉल: ज़ूम</div>
+                </div>
+
+                <!-- Compact Floating Glassmorphic Bottom 3D Dock -->
+                <div class="floating-3d-dock no-scrollbar" role="toolbar" aria-label="3D मॉडल नियंत्रण">
+                  <button id="bio-play-btn" class="dock-btn bg-emerald-500/20 border-emerald-400/40 text-emerald-200" title="एनीमेशन चलाएँ/रोकें">
+                    <i data-lucide="pause" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">चल रहा है</span>
+                  </button>
+                  <button id="bio-replay-btn" class="dock-btn" title="एनीमेशन फिर से चलाएँ">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button id="bio-explode-btn" class="dock-btn" title="एक्सप्लोडेड व्यू (भाग अलग करें)">
+                    <i data-lucide="expand" class="w-3.5 h-3.5 text-amber-300"></i> <span>एक्सप्लोड</span>
+                  </button>
+                  <button id="bio-xray-btn" class="dock-btn" title="पारदर्शी मोड (X-Ray)">
+                    <i data-lucide="scan" class="w-3.5 h-3.5 text-cyan-300"></i> <span>X-Ray</span>
+                  </button>
+                  <button id="bio-hide-part-btn" class="dock-btn" title="चयनित अंग छिपाएँ/दिखाएँ">
+                    <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">छिपाएँ</span>
+                  </button>
+                  <button id="bio-isolate-part-btn" class="dock-btn" title="केवल चयनित अंग देखें">
+                    <i data-lucide="focus" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">एकल</span>
+                  </button>
+                  <button id="bio-rot-part-btn" class="dock-btn" title="चयनित अंग 45° घुमाएँ">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button id="bio-labels-btn" class="dock-btn bg-sky-500/20 border-sky-400/40 text-sky-200" title="हिंदी लेबल दिखाएँ/छिपाएँ">
+                    <i data-lucide="tag" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">लेबल</span>
+                  </button>
+                  <button id="bio-zoom-in" class="dock-btn" title="ज़ूम इन"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
+                  <button id="bio-zoom-out" class="dock-btn" title="ज़ूम आउट"><i data-lucide="zoom-out" class="w-3.5 h-3.5"></i></button>
+                  <button id="bio-pan-left" class="dock-btn hidden sm:inline-flex" title="बाएँ खिसकाएँ"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
+                  <button id="bio-pan-right" class="dock-btn hidden sm:inline-flex" title="दाएँ खिसकाएँ"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+                  <button id="bio-reset-model-btn" class="dock-btn" title="सभी भाग दिखाएँ और मॉडल रीसेट करें">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-300"></i> <span class="hidden sm:inline">सभी दिखाएँ</span>
+                  </button>
+                  <button id="bio-reset-cam" class="dock-btn" title="कैमरा रीसेट करें">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Guided Step-by-Step Interactive Walkthrough Panel with Synchronized Hindi AI Voice Teacher -->
+              <div id="bio-guided-panel" class="px-3.5 py-3 border-t border-sky-400/20 bg-navy-950/90 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="bio-guide-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 border border-amber-400/50 text-amber-200">चरण 1 / 6</span>
+                    <span id="bio-guide-organ" class="text-xs font-semibold text-sky-200">मुख एवं लार ग्रंथियाँ</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button id="bio-guide-prev" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-medium transition whitespace-nowrap">⏮ पिछला चरण</button>
+                    <button id="bio-guide-play" type="button" class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500/25 to-emerald-500/25 hover:from-amber-500/40 hover:to-emerald-500/40 border border-amber-400/50 text-amber-100 text-xs font-bold transition whitespace-nowrap">🔊 AI गाइड बोलकर समझाएँ</button>
+                    <button id="bio-guide-next" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-medium transition whitespace-nowrap">अगला चरण ⏭</button>
+                  </div>
+                </div>
+                <p id="bio-step-text" class="text-xs sm:text-sm text-sky-100 leading-relaxed whitespace-normal break-words">1. मुखगुहा में दाँत भोजन चबाते हैं और लार एमाइलेज स्टार्च को शर्करा में बदलता है।</p>
+              </div>
+            </div>
+
+            <!-- Collapsible Organ Inspector Panel -->
+            <div class="xl:col-span-4 glass rounded-2xl p-4 border border-sky-400/20 flex flex-col justify-between space-y-3 min-w-0">
+              <div class="space-y-3 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-amber-300 font-semibold uppercase tracking-wider truncate" id="bio-system-badge">मानव पाचन तंत्र</div>
+                    <h3 id="organ-title" class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">अंग चुनें</h3>
+                    <div id="organ-en" class="en-term text-xs text-sky-300 truncate">Select any 3D organ</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="organ-speak-btn" class="px-2.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 text-xs flex items-center gap-1 transition" title="बोलकर सुनें">
+                      <i data-lucide="volume-2" class="w-4 h-4"></i>
+                      <span class="hidden sm:inline">सुनें</span>
+                    </button>
+                    <button id="bio-inspector-toggle" class="xl:hidden px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-[11px]" aria-expanded="true">
+                      <span>छोटा करें</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="bio-inspector-body" class="space-y-3">
+                  <div class="rounded-xl bg-navy-900/80 border border-white/10 p-3 space-y-2 text-xs">
+                    <div><span class="text-slate-400">स्थिति (स्थान):</span> <span id="organ-location" class="text-slate-100 font-medium">—</span></div>
+                    <div><span class="text-slate-400">मुख्य कार्य:</span> <p id="organ-function" class="text-slate-200 mt-0.5 leading-relaxed">—</p></div>
+                    <div class="pt-1.5 border-t border-white/10"><span class="text-amber-300 font-semibold">एंजाइम / प्रक्रिया:</span> <p id="organ-enzyme" class="text-cyan-200 mt-0.5 leading-relaxed">—</p></div>
+                  </div>
+
+                  <!-- Organ Quick Selector & Part Switcher Chips -->
+                  <div>
+                    <div class="text-[11px] text-slate-400 mb-1.5">अंग / 3D भाग चुनें (टैप करें):</div>
+                    <div id="bio-organ-list" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto custom-scroll pr-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 flex gap-2">
+                <button id="ask-ai-about-organ" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 hover:from-violet-500 hover:to-sky-400 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-violet-500/20 transition">
+                  <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
+                  <span>AI से पूछें</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: VIRTUAL CHEMISTRY LAB ==================== -->
+        <section id="view-chemistry" class="app-view hidden space-y-4 min-w-0">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="flask-conical" class="w-6 h-6 text-emerald-400"></i>
+                वर्चुअल रसायन विज्ञान प्रयोगशाला <span class="en-term text-sm font-normal text-emerald-300">(Virtual Chemistry Lab)</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">सुरक्षित शैक्षणिक वर्चुअल सिमुलेशन (वास्तविक जीवन में खतरनाक प्रयोग न करें) • RBSE अध्याय 1–4</p>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-nowrap">
+              <button data-chem-tab="experiments" class="chem-mode-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/25 border border-emerald-400/50 text-white">अभिक्रिया लैब</button>
+              <button data-chem-tab="ph" class="chem-mode-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">pH स्केल व सूचक</button>
+              <button data-chem-tab="balancer" class="chem-mode-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">समीकरण संतुलन</button>
+              <button data-chem-tab="molecules" class="chem-mode-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">3D अणु मॉडल</button>
+              <button data-chem-tab="periodic" class="chem-mode-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">आवर्त सारणी</button>
+            </div>
+          </div>
+
+          <!-- Chem Tab 1: Interactive Experiments Workbench -->
+          <div id="chem-panel-experiments" class="chem-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-4 glass rounded-2xl p-4 space-y-2 max-h-[560px] overflow-y-auto custom-scroll">
+              <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2">प्रयोग चुनें (RBSE Ch 1–4)</div>
+              <div id="chem-exp-list" class="space-y-1.5"></div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-4">
+              <div class="glass rounded-2xl overflow-hidden border border-emerald-400/25">
+                <div class="px-4 py-2.5 bg-navy-900/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span id="chem-exp-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">अध्याय 1</span>
+                    <span id="chem-exp-name" class="text-sm font-bold text-white ml-2">संयोजन अभिक्रिया</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="chem-run-btn" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs flex items-center gap-1 transition">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i> अभिक्रिया चलाएँ
+                    </button>
+                    <button id="chem-reset-btn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-xs transition">रीसेट</button>
+                  </div>
+                </div>
+                <div class="relative bg-[#050a18] h-64 sm:h-72 w-full">
+                  <canvas id="chem-canvas" class="w-full h-full block"></canvas>
+                  <div id="chem-eq-overlay" class="absolute bottom-3 left-3 right-3 glass rounded-xl px-3.5 py-2 text-center font-mono text-xs sm:text-sm text-amber-200 border border-amber-400/30"></div>
+                </div>
+              </div>
+
+              <!-- 8-Part Experiment Protocol -->
+              <div id="chem-details-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Chem Tab 2: Interactive pH Scale & Indicators -->
+          <div id="chem-panel-ph" class="chem-panel hidden glass rounded-2xl p-5 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-white">इंटरैक्टिव pH स्केल और सूचक परीक्षण <span class="en-term text-xs text-sky-300">(pH 0–14)</span></h3>
+                <p class="text-xs text-slate-400">स्लाइडर घुमाएँ या कोई पदार्थ चुनें और लिटमस, फीनॉल्फ्थेलिन व मेथिल ऑरेंज का रंग बदलाव देखें।</p>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-400">वर्तमान pH मान</div>
+                <div id="ph-value-display" class="text-3xl font-display font-bold text-emerald-400">7.0</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-5 rounded-full w-full" style="background: linear-gradient(90deg, #dc2626 0%, #f97316 15%, #facc15 35%, #22c55e 50%, #06b6d4 65%, #3b82f6 82%, #7c3aed 100%);"></div>
+              <input id="ph-slider" type="range" min="0" max="14" step="0.5" value="7" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>0 (प्रबल अम्ल / Strong Acid)</span>
+                <span>7 (उदासीन / Neutral)</span>
+                <span>14 (प्रबल क्षारक / Strong Base)</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2" id="ph-presets"></div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5">
+                <div class="text-slate-400">प्रकृति (Nature)</div>
+                <div id="ph-nature" class="text-base font-bold text-emerald-300 mt-1">उदासीन (Neutral)</div>
+                <div id="ph-substance" class="text-slate-300 mt-1">शुद्ध जल (Pure Water)</div>
+              </div>
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5">
+                <div class="text-slate-400">लिटमस पेपर (Litmus)</div>
+                <div id="ind-litmus" class="text-sm font-bold text-slate-100 mt-1">कोई परिवर्तन नहीं</div>
+              </div>
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5">
+                <div class="text-slate-400">फीनॉल्फ्थेलिन (Phenolphthalein)</div>
+                <div id="ind-phenol" class="text-sm font-bold text-slate-100 mt-1">रंगहीन (Colourless)</div>
+              </div>
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5">
+                <div class="text-slate-400">मेथिल ऑरेंज (Methyl Orange)</div>
+                <div id="ind-methyl" class="text-sm font-bold text-slate-100 mt-1">नारंगी (Orange)</div>
+              </div>
+            </div>
+            <!-- Important Salts RBSE Ch 2 -->
+            <div class="pt-3 border-t border-white/10">
+              <h4 class="text-sm font-bold text-amber-300 mb-3">RBSE अध्याय 2 के महत्वपूर्ण लवण एवं उपयोग</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="rounded-xl bg-navy-900/80 border border-white/10 p-3">
+                  <div class="font-bold text-white">विरंजक चूर्ण</div>
+                  <div class="font-mono text-cyan-300 my-1">CaOCl₂</div>
+                  <p class="text-slate-300">वस्त्र व कागज़ विरंजन, पीने के जल को जीवाणु-मुक्त करने में।</p>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 border border-white/10 p-3">
+                  <div class="font-bold text-white">बेकिंग सोडा</div>
+                  <div class="font-mono text-cyan-300 my-1">NaHCO₃</div>
+                  <p class="text-slate-300">बेकिंग पाउडर बनाने, एंटासिड (अम्लता दूर करने) व अग्निशामक में।</p>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 border border-white/10 p-3">
+                  <div class="font-bold text-white">धोने का सोडा</div>
+                  <div class="font-mono text-cyan-300 my-1">Na₂CO₃·10H₂O</div>
+                  <p class="text-slate-300">काँच, साबुन व कागज़ उद्योग तथा जल की स्थायी कठोरता हटाने में।</p>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 border border-white/10 p-3">
+                  <div class="font-bold text-white">प्लास्टर ऑफ पेरिस</div>
+                  <div class="font-mono text-cyan-300 my-1">CaSO₄·½H₂O</div>
+                  <p class="text-slate-300">टूटी हड्डियों को स्थिर रखने (प्लास्टर), खिलौने व सजावट में।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chem Tab 3: Equation Balancer -->
+          <div id="chem-panel-balancer" class="chem-panel hidden glass rounded-2xl p-5 space-y-4">
+            <h3 class="text-lg font-bold text-white">रासायनिक समीकरण संतुलन अभ्यास <span class="en-term text-xs text-amber-300">(Interactive Equation Balancer)</span></h3>
+            <p class="text-xs text-slate-300">द्रव्यमान संरक्षण के नियम के अनुसार दोनों ओर परमाणुओं की संख्या बराबर करने के लिए गुणांक (coefficients) चुनें।</p>
+            <div id="balancer-container" class="space-y-4"></div>
+          </div>
+
+          <!-- Chem Tab 4: 3D Molecular Viewer -->
+          <div id="chem-panel-molecules" class="chem-panel hidden glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">3D अणु संरचना व्यूअर <span class="en-term text-xs text-cyan-300">(Three.js Molecular Models)</span></h3>
+                <p class="text-xs text-slate-400">सहसंयोजी और आयनिक अणुओं को 3D में घुमाकर बंध कोण और संरचना समझें।</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-mol="h2o" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/25 border border-sky-400/50 text-white">H₂O (जल)</button>
+                <button data-mol="ch4" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">CH₄ (मेथेन)</button>
+                <button data-mol="co2" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">CO₂ (कार्बन डाइऑक्साइड)</button>
+                <button data-mol="ethanol" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">C₂H₅OH (एथेनॉल)</button>
+                <button data-mol="ethanoic" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">CH₃COOH (एथेनॉइक अम्ल)</button>
+                <button data-mol="glucose" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">C₆H₁₂O₆ (ग्लूकोज़)</button>
+                <button data-mol="benzene" class="mol-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">C₆H₆ (बेंजीन)</button>
+                <button id="mol-pubchem-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 flex items-center gap-1">NIH PubChem 3D लोड</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div id="mol-canvas-wrap" class="md:col-span-2 h-72 rounded-2xl bg-[#040817] border border-sky-400/20 overflow-hidden relative"></div>
+              <div id="mol-info-box" class="rounded-2xl bg-navy-900/80 border border-white/10 p-4 text-xs space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Chem Tab 5: Periodic Table -->
+          <div id="chem-panel-periodic" class="chem-panel hidden glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">इंटरैक्टिव तत्व सारणी <span class="en-term text-xs text-sky-300">(Key Elements for Class 10)</span></h3>
+                <p class="text-xs text-slate-400">किसी भी तत्व पर क्लिक करके परमाणु क्रमांक, इलेक्ट्रॉनिक विन्यास, संयोजकता और धातु/अधातु प्रकृति देखें।</p>
+              </div>
+              <div class="flex gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">धातु</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">उपधातु</span>
+                <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-400/30">अधातु</span>
+              </div>
+            </div>
+            <div id="periodic-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2"></div>
+            <div id="element-detail" class="rounded-xl bg-navy-900/90 border border-sky-400/30 p-4 text-xs"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: PHYSICS INTERACTIVE LAB ==================== -->
+        <section id="view-physics" class="app-view hidden space-y-4 min-w-0">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="zap" class="w-6 h-6 text-amber-400"></i>
+                भौतिकी इंटरैक्टिव प्रयोगशाला <span class="en-term text-sm font-normal text-amber-300">(Physics Interactive Lab)</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">स्लाइडर बदलकर किरण आरेख, नेत्र दोष, विद्युत परिपथ और चुंबकीय क्षेत्र को लाइव देखें।</p>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-nowrap">
+              <button data-phy="optics" class="phy-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/25 border border-amber-400/50 text-white">प्रकाश (दर्पण/लेंस)</button>
+              <button data-phy="eye" class="phy-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">मानव नेत्र</button>
+              <button data-phy="circuit" class="phy-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">विद्युत व ओम नियम</button>
+              <button data-phy="magnet" class="phy-tab shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">चुंबकीय प्रभाव</button>
+            </div>
+          </div>
+
+          <!-- Physics 1: Optics -->
+          <div id="phy-panel-optics" class="phy-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 glass rounded-2xl overflow-hidden border border-amber-400/25">
+              <div class="px-4 py-2.5 bg-navy-900/80 border-b border-white/10 flex flex-wrap gap-2 items-center justify-between">
+                <div class="flex flex-wrap gap-1.5">
+                  <button data-opt="concave-mirror" class="opt-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/25 border border-sky-400/50 text-white">अवतल दर्पण</button>
+                  <button data-opt="convex-mirror" class="opt-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">उत्तल दर्पण</button>
+                  <button data-opt="convex-lens" class="opt-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">उत्तल लेंस</button>
+                  <button data-opt="concave-lens" class="opt-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">अवतल लेंस</button>
+                </div>
+              </div>
+              <div class="bg-[#050917] h-72 sm:h-80 w-full">
+                <canvas id="optics-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-4 glass rounded-2xl p-4 space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">बिंब दूरी (u):</span><span id="opt-u-val" class="text-sky-300 font-bold">-30 cm</span></div>
+                <input id="opt-u-slider" type="range" min="10" max="60" value="30" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-300">फोकस दूरी (|f|):</span><span id="opt-f-val" class="text-amber-300 font-bold">15 cm</span></div>
+                <input id="opt-f-slider" type="range" min="10" max="30" value="15" class="w-full" />
+              </div>
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5 space-y-2">
+                <div class="text-amber-300 font-semibold">लाइव गणना (Live Calculation)</div>
+                <div class="flex justify-between"><span class="text-slate-400">सूत्र:</span><span id="opt-formula" class="font-mono text-cyan-300">1/f = 1/v + 1/u</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">प्रतिबिंब दूरी (v):</span><span id="opt-v-val" class="font-bold text-white">—</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">आवर्धन (m):</span><span id="opt-m-val" class="font-bold text-white">—</span></div>
+                <div class="pt-1 border-t border-white/10"><span class="text-slate-400">प्रतिबिंब की प्रकृति:</span><div id="opt-nature" class="text-emerald-300 font-semibold mt-0.5">—</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physics 2: Human Eye -->
+          <div id="phy-panel-eye" class="phy-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 glass rounded-2xl overflow-hidden border border-sky-400/25">
+              <div class="px-4 py-2.5 bg-navy-900/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button data-eye="normal" class="eye-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/25 border border-sky-400/50 text-white">सामान्य नेत्र</button>
+                  <button data-eye="myopia" class="eye-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">निकट-दृष्टि दोष (Myopia)</button>
+                  <button data-eye="hypermetropia" class="eye-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">दूर-दृष्टि दोष (Hypermetropia)</button>
+                  <button data-eye="presbyopia" class="eye-type px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">जरा-दूरदृष्टिता</button>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-amber-200 cursor-pointer">
+                  <input id="eye-correct-toggle" type="checkbox" class="rounded accent-amber-400" />
+                  <span>संशोधक लेंस लगाएँ</span>
+                </label>
+              </div>
+              <div class="bg-[#050917] h-72 sm:h-80 w-full">
+                <canvas id="eye-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-4 glass rounded-2xl p-4 space-y-3 text-xs" id="eye-info-box"></div>
+          </div>
+
+          <!-- Physics 3: Electric Circuit & Ohm's Law -->
+          <div id="phy-panel-circuit" class="phy-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 glass rounded-2xl overflow-hidden border border-cyan-400/25">
+              <div class="px-4 py-2.5 bg-navy-900/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-1.5">
+                  <button data-ckt="series" class="ckt-mode px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500/25 border border-cyan-400/50 text-white">श्रेणीक्रम (Series)</button>
+                  <button data-ckt="parallel" class="ckt-mode px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">पार्श्वक्रम (Parallel)</button>
+                </div>
+                <span class="text-xs font-mono text-amber-300">ओम का नियम: V = I × R</span>
+              </div>
+              <div class="bg-[#050917] h-72 sm:h-80 w-full">
+                <canvas id="circuit-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-4 glass rounded-2xl p-4 space-y-3.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>विभवांतर (Voltage V):</span><span id="ckt-v-val" class="text-amber-300 font-bold">12 V</span></div>
+                <input id="ckt-v" type="range" min="1" max="24" value="12" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>प्रतिरोध R₁:</span><span id="ckt-r1-val" class="text-sky-300 font-bold">4 Ω</span></div>
+                <input id="ckt-r1" type="range" min="1" max="20" value="4" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>प्रतिरोध R₂:</span><span id="ckt-r2-val" class="text-violet-300 font-bold">6 Ω</span></div>
+                <input id="ckt-r2" type="range" min="1" max="20" value="6" class="w-full" />
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="rounded-xl bg-navy-900/90 border border-white/10 p-2.5">
+                  <div class="text-slate-400 text-[10px]">तुल्य प्रतिरोध (R_eq)</div>
+                  <div id="ckt-req" class="text-base font-bold text-white">10.0 Ω</div>
+                </div>
+                <div class="rounded-xl bg-navy-900/90 border border-white/10 p-2.5">
+                  <div class="text-slate-400 text-[10px]">विद्युत धारा (I)</div>
+                  <div id="ckt-i" class="text-base font-bold text-cyan-300">1.20 A</div>
+                </div>
+                <div class="rounded-xl bg-navy-900/90 border border-white/10 p-2.5">
+                  <div class="text-slate-400 text-[10px]">विद्युत शक्ति (P = VI)</div>
+                  <div id="ckt-p" class="text-base font-bold text-amber-300">14.4 W</div>
+                </div>
+                <div class="rounded-xl bg-navy-900/90 border border-white/10 p-2.5">
+                  <div class="text-slate-400 text-[10px]">ऊष्मा (H, 10s में)</div>
+                  <div id="ckt-h" class="text-base font-bold text-rose-300">144 J</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physics 4: Magnetic Effects -->
+          <div id="phy-panel-magnet" class="phy-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 glass rounded-2xl overflow-hidden border border-violet-400/25">
+              <div class="px-4 py-2.5 bg-navy-900/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-1.5">
+                  <button data-mag="bar" class="mag-mode px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/25 border border-violet-400/50 text-white">छड़ चुंबक</button>
+                  <button data-mag="solenoid" class="mag-mode px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">परिनालिका (Solenoid)</button>
+                  <button data-mag="wire" class="mag-mode px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">सीधा चालक तार</button>
+                </div>
+                <button id="mag-reverse-btn" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold">ध्रुव / धारा दिशा बदलें</button>
+              </div>
+              <div class="bg-[#050917] h-72 sm:h-80 w-full">
+                <canvas id="magnet-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-4 glass rounded-2xl p-4 space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>विद्युत धारा / चुंबकीय प्रबलता:</span><span id="mag-i-val" class="text-violet-300 font-bold">5 A</span></div>
+                <input id="mag-i-slider" type="range" min="1" max="10" value="5" class="w-full" />
+              </div>
+              <div class="rounded-xl bg-navy-900/90 border border-white/10 p-3.5 space-y-2">
+                <div class="text-violet-300 font-semibold">दक्षिण-हस्त अंगुष्ठ नियम (Right-Hand Thumb Rule)</div>
+                <p class="text-slate-300 leading-relaxed">यदि दाहिने हाथ का अंगूठा विद्युत धारा की दिशा दिखाता है, तो मुड़ी हुई उँगलियाँ चुंबकीय क्षेत्र रेखाओं की दिशा दर्शाती हैं।</p>
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-amber-300 font-semibold">फ्लेमिंग का वामहस्त नियम</div>
+                  <p class="text-slate-300 mt-0.5 leading-relaxed">तर्जनी = चुंबकीय क्षेत्र, मध्यमा = विद्युत धारा, अंगूठा = चालक पर लगने वाला बल (मोटर सिद्धांत)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: AI TEACHER (VOICE + TEXT) ==================== -->
+        <section id="view-ai" class="app-view hidden space-y-3.5 min-w-0">
+          <div class="flex flex-col gap-2.5 min-w-0">
+            <div class="flex items-start justify-between gap-2 min-w-0">
+              <div class="min-w-0">
+                <h2 class="text-lg sm:text-2xl font-bold text-white flex items-center gap-2">
+                  <i data-lucide="bot" class="w-5 h-5 sm:w-6 sm:h-6 text-violet-400 shrink-0"></i>
+                  <span class="truncate">रियल Gemini AI शिक्षक</span>
+                </h2>
+                <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">हिंदी में बोलकर या लिखकर कोई भी विज्ञान प्रश्न पूछें — 3D अंग संदर्भ व सत्र स्मृति सहित।</p>
+              </div>
+              <button data-nav="settings" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 transition">API सेटअप</button>
+            </div>
+
+            <!-- Compact Horizontally-Scrollable Action Pills (Zero Overflow on Mobile) -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 flex-nowrap">
+              <span id="ai-mode-badge" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 border border-amber-400/40 text-amber-200">
+                AI स्थिति जाँची जा रही है...
+              </span>
+              <button id="ai-autovoice-btn" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 border border-sky-400/45 text-sky-200 flex items-center gap-1 transition" title="AI उत्तर अपने आप हिंदी में बोलें">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span>ऑटो-वॉइस: चालू</span>
+              </button>
+              <button id="ai-pause-voice-btn" class="hidden shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/25 border border-amber-400/50 text-amber-100 flex items-center gap-1 transition" title="आवाज़ पॉज़ या फिर शुरू करें">
+                <i data-lucide="pause" class="w-3 h-3"></i> <span>पॉज़</span>
+              </button>
+              <button id="ai-stop-voice-btn" class="hidden shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/25 border border-rose-400/50 text-rose-100 flex items-center gap-1 transition" title="आवाज़ रोकें">
+                <i data-lucide="square" class="w-3 h-3"></i> <span>रोकें</span>
+              </button>
+              <button id="ai-clear-btn" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 flex items-center gap-1 transition" title="नई चैट शुरू करें (सत्र स्मृति रीसेट)">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> <span>नई चैट</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Honest API Configuration Banner (automatically hidden when live server GEMINI_API_KEY is active) -->
+          <div id="ai-config-banner" class="hidden rounded-2xl bg-amber-950/55 border border-amber-400/40 p-3.5 text-xs text-amber-100 space-y-1.5 break-words">
+            <div class="font-bold text-amber-200 flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+              <span>लाइव Gemini AI अभी कॉन्फ़िगर नहीं है (कोई नकली उत्तर नहीं दिखाया जाता)</span>
+            </div>
+            <p class="text-amber-100/90 leading-relaxed">
+              असली Gemini AI शिक्षक के लिए Render / Vercel Environment Variables (या लोकल <code class="px-1 py-0.5 rounded bg-black/40 text-cyan-200">.env</code>) में <code class="px-1 py-0.5 rounded bg-black/40 text-cyan-200">GEMINI_API_KEY</code> सेट करें और <code class="px-1 py-0.5 rounded bg-black/40 text-cyan-200">npm start</code> चलाएँ।
+            </p>
+          </div>
+
+          <!-- Active Chapter & Lab Context Bar -->
+          <div class="glass rounded-xl px-3 py-2 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs min-w-0">
+            <div id="ai-context-pill" class="text-cyan-200 font-medium truncate min-w-0">सक्रिय संदर्भ: संपूर्ण RBSE कक्षा 10 विज्ञान (2026–27)</div>
+            <div class="flex items-center gap-2 shrink-0 min-w-0">
+              <label for="ai-chapter-select" class="text-slate-400 shrink-0">अध्याय:</label>
+              <select id="ai-chapter-select" class="bg-navy-950/90 border border-white/15 rounded-lg px-2 py-1 text-xs text-slate-100 outline-none focus:border-sky-400 w-full sm:w-auto max-w-[220px]">
+                <option value="">सभी RBSE अध्याय (Auto)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- AI Mode Switcher: Teacher Chat vs RBSE Board Examiner Answer Checker -->
+          <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="AI मोड चुनें">
+            <button data-ai-mode="chat" class="ai-mode-tab py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600/35 to-sky-500/35 border border-violet-400/60 text-white flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span class="truncate">AI शिक्षक चैट</span>
+            </button>
+            <button data-ai-mode="examiner" class="ai-mode-tab py-2 px-3 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span class="truncate">बोर्ड उत्तर जांचें</span>
+            </button>
+          </div>
+
+          <!-- RBSE Board Examiner — Answer Checker Panel -->
+          <div id="ai-examiner-panel" class="hidden glass rounded-2xl border border-amber-400/35 p-4 space-y-3.5 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                  <span>AI RBSE बोर्ड परीक्षक (Answer Checker Mode)</span>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5">अपना प्रश्न और हिंदी उत्तर लिखें — सटीक बोर्ड अंक, कमियाँ और पूर्ण अंक हेतु आवश्यक समीकरण/चित्र जानें।</p>
+              </div>
+              <div class="flex items-center gap-1.5" id="examiner-marks-group">
+                <span class="text-[11px] text-slate-400">अंक:</span>
+                <button data-marks="2" class="examiner-mark-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/5 border border-white/15 text-slate-300">2 अंक</button>
+                <button data-marks="3" class="examiner-mark-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/30 border border-amber-400 text-amber-100">3 अंक</button>
+                <button data-marks="5" class="examiner-mark-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/5 border border-white/15 text-slate-300">5 अंक</button>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div>
+                <label for="examiner-question" class="text-xs text-slate-300 block mb-1">बोर्ड प्रश्न (Question)</label>
+                <input id="examiner-question" type="text" placeholder="जैसे: साबुन की सफाई क्रिया (मिसेल निर्माण) को समझाइए।" class="w-full bg-navy-950/90 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div>
+                <label for="examiner-answer" class="text-xs text-slate-300 block mb-1">आपका लिखा उत्तर (Your Hindi Answer)</label>
+                <textarea id="examiner-answer" rows="4" placeholder="यहाँ अपना उत्तर हिंदी में लिखें या पेस्ट करें..." class="w-full bg-navy-950/90 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="examiner-submit-btn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition">
+                  <i data-lucide="check-check" class="w-4 h-4"></i>
+                  <span>बोर्ड परीक्षक से उत्तर जाँचें →</span>
+                </button>
+                <button id="examiner-sample-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 text-xs transition">उदाहरण भरें</button>
+              </div>
+            </div>
+            <div id="examiner-result" class="hidden rounded-xl bg-navy-950/90 border border-amber-400/35 p-4 text-xs sm:text-sm text-slate-100 leading-relaxed space-y-2 whitespace-pre-line"></div>
+          </div>
+
+          <!-- Chat Window (Clean ChatGPT / WhatsApp Mobile Style) -->
+          <div id="ai-chat-panel" class="glass rounded-2xl border border-violet-400/25 flex flex-col h-[62vh] min-h-[420px] max-h-[580px] min-w-0 overflow-hidden">
+            <!-- Quick Prompts -->
+            <div class="px-3 py-2 border-b border-white/10 bg-navy-900/60 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] text-slate-400 shrink-0">पूछें:</span>
+              <button class="ai-quick px-3 py-1 rounded-full bg-white/5 hover:bg-violet-500/20 border border-white/10 text-xs text-slate-200 shrink-0 whitespace-nowrap">छोटी आँत में रसांकुर क्यों होते हैं?</button>
+              <button class="ai-quick px-3 py-1 rounded-full bg-white/5 hover:bg-violet-500/20 border border-white/10 text-xs text-slate-200 shrink-0 whitespace-nowrap">हृदय का दोहरा परिसंचरण समझाओ</button>
+              <button class="ai-quick px-3 py-1 rounded-full bg-white/5 hover:bg-violet-500/20 border border-white/10 text-xs text-slate-200 shrink-0 whitespace-nowrap">साबुन कठोर जल में झाग क्यों नहीं बनाता?</button>
+              <button class="ai-quick px-3 py-1 rounded-full bg-white/5 hover:bg-violet-500/20 border border-white/10 text-xs text-slate-200 shrink-0 whitespace-nowrap">220V पर 440W हीटर का प्रतिरोध निकालो</button>
+              <button class="ai-quick px-3 py-1 rounded-full bg-white/5 hover:bg-violet-500/20 border border-white/10 text-xs text-slate-200 shrink-0 whitespace-nowrap">गर्म तवे से हाथ क्यों हट जाता है?</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="ai-messages" class="flex-1 p-3 sm:p-4 space-y-3 overflow-y-auto custom-scroll min-w-0"></div>
+
+            <!-- Input Area -->
+            <div class="p-2.5 sm:p-3 border-t border-white/10 bg-navy-900/85 flex items-center gap-2 min-w-0">
+              <button id="ai-mic-btn" class="p-2.5 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 text-slate-200 shrink-0 transition" title="हिंदी में बोलें (Voice Input)">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+              <input id="ai-input" type="text" placeholder="कोई भी विज्ञान प्रश्न पूछें..." class="flex-1 min-w-0 bg-navy-950/90 border border-white/15 focus:border-sky-400 rounded-full px-3.5 py-2 text-sm text-white placeholder-slate-400 outline-none" />
+              <button id="ai-send-btn" class="px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 hover:from-violet-500 hover:to-sky-400 text-white font-semibold text-sm flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">पूछें</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: RBSE CLASS 10 CHAPTERS ==================== -->
+        <section id="view-chapters" class="app-view hidden space-y-4 min-w-0">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="book-open" class="w-6 h-6 text-cyan-400"></i>
+                RBSE कक्षा 10 विज्ञान — संपूर्ण 13 अध्याय (2026–27)
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">नवीनतम NCERT/RBSE पाठ्यक्रम पर आधारित (80 सैद्धांतिक + 20 सत्रांक) • हटाए गए अध्याय शामिल नहीं हैं।</p>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-nowrap">
+              <button data-ch-filter="all" class="ch-filter shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/25 border border-cyan-400/50 text-white">सभी (13)</button>
+              <button data-ch-filter="chemistry" class="ch-filter shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">रसायन (4)</button>
+              <button data-ch-filter="biology" class="ch-filter shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">जीव विज्ञान (4)</button>
+              <button data-ch-filter="physics" class="ch-filter shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">भौतिकी (4)</button>
+              <button data-ch-filter="environment" class="ch-filter shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">पर्यावरण (1)</button>
+            </div>
+          </div>
+
+          <!-- Chapters Smart Search + Timed RBSE Board Mock Test Launcher -->
+          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+            <div class="relative flex-1 min-w-0">
+              <div class="glass rounded-xl px-3 py-2 border border-cyan-400/25 flex items-center gap-2">
+                <i data-lucide="search" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                <input id="chapters-smart-search" type="search" autocomplete="off" placeholder="अध्याय, टॉपिक, सूत्र या 3D मॉडल खोजें..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 outline-none" />
+              </div>
+              <div id="chapters-search-results" class="hidden absolute left-0 right-0 mt-1.5 glass rounded-2xl border border-cyan-400/35 shadow-2xl max-h-72 overflow-y-auto custom-scroll p-2 space-y-1 z-30"></div>
+            </div>
+            <button class="open-mock-test-btn shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-rose-500/25 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/50 text-amber-100 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="timer" class="w-4 h-4 text-amber-300"></i>
+              <span>RBSE बोर्ड मॉक टेस्ट (20 प्रश्न • 15 मिनट)</span>
+            </button>
+          </div>
+
+          <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- Chapter Reader Drawer/Panel -->
+          <div id="chapter-detail-view" class="hidden glass rounded-2xl p-5 md:p-6 border border-cyan-400/30 space-y-5"></div>
+        </section>
+
+        <!-- ==================== VIEW 7: LEARNING PROGRESS ==================== -->
+        <section id="view-progress" class="app-view hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-6 h-6 text-sky-400"></i>
+                सीखने की प्रगति डैशबोर्ड <span class="en-term text-sm font-normal text-sky-300">(Learning Progress)</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">अध्याय पूर्णता, लैब अन्वेषण और अवधारणा क्विज़ का वास्तविक समय विश्लेषण।</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="open-mock-test-btn px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-100 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                <span>बोर्ड मॉक टेस्ट (20 प्रश्न)</span>
+              </button>
+              <button id="open-reset-modal-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-semibold">प्रगति रीसेट करें</button>
+            </div>
+          </div>
+          <div id="progress-dashboard-content" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== VIEW 8: SETTINGS & LANGUAGE ==================== -->
+        <section id="view-settings" class="app-view hidden space-y-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="settings" class="w-6 h-6 text-slate-300"></i>
+              सेटिंग्स और भाषा <span class="en-term text-sm font-normal text-slate-400">(Settings & Language)</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">भाषा प्रदर्शन, हिंदी आवाज़, 3D प्रदर्शन और AI बैकएंड कॉन्फ़िगरेशन।</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-bold text-white">भाषा एवं वॉइस सेटिंग्स</h3>
+              <div class="space-y-2">
+                <label class="text-xs text-slate-300 block">प्रदर्शन भाषा मोड (Language Display Mode)</label>
+                <select id="setting-lang" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+                  <option value="hindi-en">हिंदी मुख्य + अंग्रेज़ी वैज्ञानिक शब्द (अनुशंसित)</option>
+                  <option value="pure-hindi">पूर्ण हिंदी (केवल देवनागरी)</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs"><span class="text-slate-300">हिंदी आवाज़ गति (Speech Speed):</span><span id="setting-rate-val" class="text-sky-300 font-bold">1.0x</span></div>
+                <input id="setting-rate" type="range" min="0.7" max="1.4" step="0.1" value="1.0" class="w-full" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="test-voice-btn" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-semibold flex items-center gap-2">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> हिंदी वॉइस टेस्ट करें
+                </button>
+                <button id="stop-voice-settings-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs">रोकें</button>
+              </div>
+              <div id="voice-engine-status" class="text-[11px] text-cyan-300/90 bg-navy-900/70 border border-white/10 rounded-xl px-3 py-2">हिंदी वॉइस इंजन जाँचा जा रहा है...</div>
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium text-white">3D मॉडल ऑटो-रोटेशन</div>
+                  <div class="text-xs text-slate-400">3D जीव विज्ञान लैब में हल्का स्वतः घूर्णन</div>
+                </div>
+                <input id="setting-autorotate" type="checkbox" checked class="w-4 h-4 accent-sky-400" />
+              </div>
+              <div class="pt-3 border-t border-white/10 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-medium text-white">ऑफ़लाइन PWA ऐप इंस्टॉल</div>
+                    <div id="pwa-status-text" class="text-[11px] text-emerald-300/90">सभी 13 अध्याय व क्विज़ पहले लोड के बाद ऑफ़लाइन उपलब्ध</div>
+                  </div>
+                  <button id="settings-install-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-100 text-xs font-semibold shrink-0 transition">ऐप इंस्टॉल करें</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5 space-y-4">
+              <h3 class="text-base font-bold text-white">AI शिक्षक API कॉन्फ़िगरेशन</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                सुरक्षा के लिए API कुंजी (API Key) कभी भी फ्रंटएंड में नहीं रखी जाती। वर्तमान में ऐप <strong>डेमो मोड (स्थानीय RBSE ज्ञान इंजन)</strong> में चल रहा है। लाइव AI सर्वर जोड़ने के लिए अपने सुरक्षित HTTPS बैकएंड प्रॉक्सी का URL दर्ज करें।
+              </p>
+              <div class="space-y-2">
+                <label class="text-xs text-slate-300 block">सुरक्षित बैकएंड प्रॉक्सी URL (वैकल्पिक — HTTPS)</label>
+                <input id="setting-ai-url" type="url" placeholder="https://your-secure-backend.example.com/api/tutor" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
+              </div>
+              <div class="flex gap-2">
+                <button id="save-ai-config-btn" class="px-4 py-2 rounded-xl bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/40 text-violet-100 text-xs font-semibold">सहेजें</button>
+                <button id="clear-ai-config-btn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs">डेमो मोड पर वापस जाएँ</button>
+              </div>
+              <div class="pt-3 border-t border-white/10 text-xs text-slate-400">
+                <div class="font-bold text-amber-300">SCIENCEVERSE 10 — MADE BY YOGESH</div>
+                <div class="mt-1">Tagline: Learn by Seeing. Understand by Exploring. • RBSE Class 10 Board 2027 (NCERT Rationalized 13-Chapter Syllabus).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Owner-Only Master Password Change (Server-Side Verified) -->
+          <div class="glass rounded-2xl p-5 border border-amber-400/25 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i>
+                  सुरक्षा एवं मास्टर पासवर्ड प्रबंधन (केवल ओनर हेतु)
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">केवल ओनर एडमिन कुंजी (OWNER_ADMIN_KEY) वाले मालिक ही साझा मास्टर पासवर्ड बदल सकते हैं।</p>
+              </div>
+              <span id="server-auth-status-pill" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/15 text-slate-300">सत्र स्थिति जाँची जा रही है...</span>
+            </div>
+            <form id="owner-change-pwd-form" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+              <div>
+                <label for="owner-admin-key-input" class="text-xs text-slate-300 block mb-1">ओनर एडमिन कुंजी (Owner Admin Key)</label>
+                <input id="owner-admin-key-input" type="password" required placeholder="OWNER_ADMIN_KEY दर्ज करें" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label for="owner-new-pwd-input" class="text-xs text-slate-300 block mb-1">नया मास्टर पासवर्ड (न्यूनतम 8 अक्षर)</label>
+                <input id="owner-new-pwd-input" type="password" required minlength="8" placeholder="नया मजबूत पासवर्ड" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <button id="owner-change-pwd-btn" type="submit" class="py-2 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-100 text-xs font-semibold transition">
+                मास्टर पासवर्ड बदलें
+              </button>
+            </form>
+            <div id="owner-pwd-result" class="hidden rounded-xl p-3 text-xs space-y-2"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (6 Clean Tabs, Zero Overlap on 360px) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 glass border-t border-sky-500/20 px-0.5 py-1.5 z-30 grid grid-cols-6 items-center safe-bottom" aria-label="मोबाइल नेविगेशन">
+    <button data-nav="home" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-sky-300"><i data-lucide="home" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">होम</span></button>
+    <button data-nav="biology" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-slate-400"><i data-lucide="heart-pulse" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">3D लैब</span></button>
+    <button data-nav="chemistry" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-slate-400"><i data-lucide="flask-conical" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">रसायन</span></button>
+    <button data-nav="physics" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-slate-400"><i data-lucide="zap" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">भौतिकी</span></button>
+    <button data-nav="chapters" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-slate-400"><i data-lucide="book-open" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">अध्याय</span></button>
+    <button data-nav="ai" class="mob-nav min-w-0 flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl text-[9.5px] font-medium text-slate-400"><i data-lucide="bot" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full">AI शिक्षक</span></button>
+  </nav>
+
+  <!-- In-page Confirmation Modal (No confirm/alert) -->
+  
+  <!-- Open-License 3D Models Attribution Modal -->
+  <div id="attribution-modal" class="fixed inset-0 z-[65] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" id="attribution-modal-bg"></div>
+    <div class="relative glass rounded-2xl p-6 max-w-lg w-full border border-sky-400/35 space-y-4 max-h-[85vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">ओपन-लाइसेंस 3D मॉडल श्रेय एवं लाइसेंस (Attribution)</h3>
+        <button id="close-attribution-btn" class="p-1 rounded-lg bg-white/10 text-slate-300 text-xs">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-navy-900/80 border border-white/10">
+          <div class="font-bold text-sky-300">1. HuBMAP Human Reference Atlas (NIH) — CC BY 4.0</div>
+          <p class="mt-1">Anatomically accurate 3D Reference Organs (Visible Human Project & Allen Brain Atlas, GLB format). License: Creative Commons Attribution 4.0 International (<a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener" class="text-cyan-300 underline">humanatlas.io/3d-reference-library</a>). Changes: mobile scale normalization, raycaster highlighting & Hindi labels.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-navy-900/80 border border-white/10">
+          <div class="font-bold text-emerald-300">2. Vinish.Dev Free Human Anatomy GLB Pack — CC BY 4.0</div>
+          <p class="mt-1">Mobile-optimized GLB anatomy models (189 KB – 1.0 MB: Heart, Lungs, Kidneys, Eyeball, Liver, Stomach, Intestines, Brain). Credit: vinish.dev (<a href="https://vinish.dev/free-3d-models/human-anatomy" target="_blank" rel="noopener" class="text-cyan-300 underline">vinish.dev/free-3d-models/human-anatomy</a>), CC BY 4.0.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-navy-900/80 border border-white/10">
+          <div class="font-bold text-amber-300">3. NIH 3D & NIH PubChem 3D — Open Biomedical / Public Domain</div>
+          <p class="mt-1">3D Heart Library (<a href="https://3d.nih.gov/collections/heart-library" target="_blank" rel="noopener" class="text-cyan-300 underline">3d.nih.gov</a>) and PubChem 3D Conformer Coordinates (U.S. Government Public Domain, National Library of Medicine, <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" class="text-cyan-300 underline">pubchem.ncbi.nlm.nih.gov</a>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timed RBSE Board Mock Test Modal (20 Questions • 15 Minutes) -->
+  <div id="mock-test-modal" class="fixed inset-0 z-[68] hidden flex items-center justify-center p-2 sm:p-4">
+    <div id="mock-test-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+    <div class="relative glass rounded-2xl p-4 sm:p-6 max-w-2xl w-full border border-amber-400/35 max-h-[90vh] flex flex-col overflow-hidden space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-bold text-amber-300 truncate">RBSE कक्षा 10 बोर्ड मॉक टेस्ट (20 प्रश्न)</div>
+          <div id="mock-progress-sub" class="text-[11px] text-slate-400">सभी 13 अध्यायों से चयनित बोर्ड-स्तरीय प्रश्न</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="mock-timer-pill" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/45 text-rose-200 font-mono font-bold text-xs">15:00</span>
+          <button id="mock-close-btn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-300 text-xs">✕</button>
+        </div>
+      </div>
+      <div id="mock-test-body" class="flex-1 overflow-y-auto custom-scroll space-y-4 pr-1"></div>
+      <div id="mock-test-footer" class="border-t border-white/10 pt-3 flex items-center justify-between gap-2"></div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" id="reset-modal-bg"></div>
+    <div class="relative glass rounded-2xl p-6 max-w-sm w-full border border-rose-400/35 space-y-4">
+      <h3 class="text-lg font-bold text-white">प्रगति रीसेट करें?</h3>
+      <p class="text-xs text-slate-300">क्या आप वाकई सभी पूर्ण अध्याय, क्विज़ स्कोर और लैब प्रगति को शून्य करना चाहते हैं?</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancel-reset-btn" class="px-4 py-2 rounded-xl bg-white/10 text-xs text-slate-200">रद्द करें</button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl bg-rose-500 text-xs font-bold text-white">हाँ, रीसेट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  
+  <!-- Server-Side Single Master Password Login Gate -->
+  <div id="auth-gate" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 bg-[#040714]/95 backdrop-blur-xl">
+    <div class="glass rounded-3xl p-6 sm:p-8 max-w-md w-full border border-sky-400/30 shadow-2xl space-y-5">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+          <ellipse class="orbit-1" cx="32" cy="32" rx="24" ry="10" stroke="#38bdf8" stroke-width="2" transform="rotate(-25 32 32)" />
+          <ellipse class="orbit-2" cx="32" cy="32" rx="24" ry="10" stroke="#8b5cf6" stroke-width="2" transform="rotate(35 32 32)" />
+          <circle class="core-pulse" cx="32" cy="32" r="6" fill="#fbbf24" />
+        </svg>
+        <div class="font-display text-2xl font-bold gradient-text">SCIENCEVERSE 10</div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full gold-badge text-[10px] font-semibold tracking-widest">MADE BY YOGESH • RBSE 2027</div>
+        <p class="text-xs text-slate-300 pt-1">प्रवेश करने के लिए साझा मास्टर पासवर्ड (Master Password) दर्ज करें। पासवर्ड सत्यापन सुरक्षित रूप से सर्वर पर होता है।</p>
+      </div>
+      <form id="auth-login-form" class="space-y-3.5" autocomplete="off">
+        <div>
+          <label for="auth-password-input" class="text-xs text-slate-300 block mb-1.5">मास्टर पासवर्ड (Master Password)</label>
+          <input id="auth-password-input" type="password" required minlength="1" placeholder="मास्टर पासवर्ड दर्ज करें..." class="w-full bg-navy-950/90 border border-sky-400/30 focus:border-sky-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+        <div id="auth-error-msg" class="hidden rounded-xl bg-rose-500/15 border border-rose-400/40 px-3 py-2 text-xs text-rose-200"></div>
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 transition">
+          सुरक्षित लॉगिन करें →
+        </button>
+      </form>
+      <div class="text-[11px] text-center text-slate-400">HTTP-Only सुरक्षित सत्र कुकी • दर-सीमित (Rate-Limited) लॉगिन</div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-16 right-4 z-50 hidden glass border border-sky-400/40 px-4 py-2.5 rounded-xl text-xs text-white shadow-xl max-w-xs"></div>
+
+
+  <script src="./js/core.js"></script>
+  <script src="./js/gltf-loader-manager.js"></script>
+  <script src="./js/biology3d.js"></script>
+  <script src="./js/chemistry.js"></script>
+  <script src="./js/physics.js"></script>
+  <script src="./js/voice-ai.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

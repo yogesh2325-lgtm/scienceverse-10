@@ -1,0 +1,158 @@
+/* SCIENCEVERSE 10 — Studio Mobile-First Design System | MADE BY YOGESH */
+:root {
+  --bg-deep: #040714;
+  --bg-mid: #080e24;
+  --glass: rgba(13, 21, 48, 0.76);
+  --glass-border: rgba(56, 189, 248, 0.18);
+  --electric: #38bdf8;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --gold: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  background-color: var(--bg-deep);
+  color: #e2e8f0;
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 15%, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(34, 211, 238, 0.08), transparent 60%);
+  min-height: 100vh;
+}
+main, section, header { max-width: 100%; min-width: 0; }
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+.glass-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 12px 32px -12px rgba(56, 189, 248, 0.25);
+}
+.gold-badge {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+.gradient-text {
+  background: linear-gradient(120deg, #38bdf8 0%, #22d3ee 42%, #a78bfa 80%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.20), rgba(139, 92, 246, 0.14));
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  color: #ffffff !important;
+}
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes pulseGlow { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.orbit-1 { transform-origin: 32px 32px; animation: spinSlow 11s linear infinite; }
+.orbit-2 { transform-origin: 32px 32px; animation: spinReverse 15s linear infinite; }
+.core-pulse { transform-origin: 32px 32px; animation: pulseGlow 3s ease-in-out infinite; }
+.custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 9999px; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Floating Studio 3D Dock */
+.floating-3d-dock {
+  background: rgba(6, 12, 30, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dock-btn:hover { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.45); color: #ffffff; }
+.dock-btn.is-active { background: rgba(56, 189, 248, 0.28); border-color: #38bdf8; color: #e0f2fe; }
+
+/* 3D Hindi Pin Labels (responsive + anti-overflow on 360px mobile) */
+.label-3d {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  background: rgba(6, 11, 28, 0.90);
+  border: 1px solid rgba(56, 189, 248, 0.58);
+  color: #f8fafc;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.25;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  z-index: 15;
+}
+.label-3d:hover, .label-3d.active {
+  background: rgba(56, 189, 248, 0.30);
+  border-color: #fbbf24;
+  color: #fef08a;
+  z-index: 25;
+}
+@media (max-width: 640px) {
+  .label-3d { font-size: 10px; padding: 2px 6px; max-width: 118px; }
+  .dock-btn { padding: 5px 7px; font-size: 10px; }
+}
+.lang-en-only .hi-sub { display: inline; }
+body.pure-hindi .en-term { display: none !important; }
+input[type="range"] { accent-color: #38bdf8; }
+nav.mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Mobile-safe Chapter Comparison Tables */
+.chapter-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.chapter-table th, .chapter-table td {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+/* Radial Studio Spotlight Backdrop behind 3D WebGL Stage */
+#bio-canvas-wrap {
+  background: radial-gradient(circle at 50% 42%, #11224a 0%, #071026 54%, #030714 100%) !important;
+  box-shadow: inset 0 0 60px rgba(56, 189, 248, 0.08);
+}
+.gold-badge {
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.18);
+}

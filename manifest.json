@@ -1,0 +1,22 @@
+{
+  "id": "./index.html",
+  "name": "SCIENCEVERSE 10 — RBSE Class 10 Science",
+  "short_name": "SCIENCEVERSE 10",
+  "description": "Learn by Seeing. Understand by Exploring. Interactive 3D Biology, Virtual Chemistry, Physics Lab & Hindi AI Teacher for RBSE Class 10 Board 2027. Made by Yogesh.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040714",
+  "theme_color": "#080e24",
+  "lang": "hi",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

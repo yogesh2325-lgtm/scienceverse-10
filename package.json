@@ -1,0 +1,18 @@
+{
+  "name": "scienceverse-10",
+  "version": "2.2.0",
+  "description": "SCIENCEVERSE 10 \u2014 Interactive Class 10 RBSE Science Learning Platform with Real Gemini AI Teacher & 8 Bundled CC BY 4.0 3D GLB Models (Made by Yogesh)",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/local-server.js",
+    "test": "node tests/auth-and-api.test.js",
+    "test:ai": "node tests/test-ai-teacher-live.js",
+    "test:integration": "node tests/frontend-backend-integration.test.js",
+    "hash-password": "node scripts/hash-password.js",
+    "download-models": "node scripts/download-models.js",
+    "test:chrome": "node tests/real-chrome-browser.test.js"
+  }
+}
